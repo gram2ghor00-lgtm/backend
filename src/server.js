@@ -21,6 +21,8 @@ import pixelRouter from './routes/pixel.route.js';
 import clientPixelRouter from './routes/clientPixel.route.js';
 import marketingRouter from './routes/marketing.route.js';
 import clientMarketingRouter from './routes/clientMarketing.route.js';
+import landingPageRouter from './routes/landingPage.route.js';
+import clientLandingPageRouter from './routes/clientLandingPage.route.js';
 import authMiddleware from './middlewares/auth.middleware.js';
 
 const app = express();
@@ -63,6 +65,8 @@ app.use("/api/admin/pixel", authMiddleware, pixelRouter);
 app.use("/api/client/pixel", clientPixelRouter);
 app.use("/api/admin/marketing", authMiddleware, marketingRouter);
 app.use("/api/client/marketing", clientMarketingRouter);
+app.use("/api/admin/landing-page", authMiddleware, landingPageRouter);
+app.use("/api/client/landing-page", clientLandingPageRouter);
 
 // Start the HTTP server IMMEDIATELY — do NOT gate it behind the DB connection.
 // Passenger/LiteSpeed only forwards requests once listen() is called, so if the DB

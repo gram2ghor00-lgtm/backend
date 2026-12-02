@@ -113,6 +113,10 @@ const orderSchema = new Schema({
         default: ''
     },
     notes: String,
+    source: {
+        type: String,
+        default: 'website'
+    },
     adminNotes: {
         type: String,
         default: ''
